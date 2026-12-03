@@ -8,6 +8,10 @@ updates:
     # Supply-chain guard: skip releases younger than a week. Security updates are not delayed.
     cooldown:
       default-days: 7
+    # mcp 2.x removed mcp.server.fastmcp; pyproject pins mcp<2 until the server is ported.
+    ignore:
+      - dependency-name: mcp
+        update-types: ["version-update:semver-major"]
     groups:
       python:
         patterns: ["*"]
