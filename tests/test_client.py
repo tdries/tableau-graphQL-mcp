@@ -227,7 +227,8 @@ def test_token_deadline_is_monotonic(monkeypatch):
     c, _ = _signin_counter(monkeypatch, "1:00:00")
     c._get_token()
     assert c._token_deadline is not None
-    assert 3500 < c._token_deadline - time.monotonic() <= 3540
+    # ponytail: 1s slack; Windows' coarse clock + float math gave 3540.0000000000005
+    assert 3500 < c._token_deadline - time.monotonic() <= 3541
 
 
 def test_graphql_non_json_response_is_clean_error(monkeypatch):
